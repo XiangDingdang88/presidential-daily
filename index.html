@@ -1,81 +1,32 @@
-<!DOCTYPE html>
-<html lang="zh-CN"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>总统报 · 版式预览</title>
-<style>
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>总统报 · 2026-12-01</title><style>
 body{margin:0;background:#f7f6f3;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:#1f2328;line-height:1.75}
 .wrap{max-width:680px;margin:0 auto;padding:18px 16px 60px}
 .head{border-bottom:3px solid #1f2328;padding-bottom:10px;margin-bottom:6px}
 .head h1{font-size:24px;margin:0;letter-spacing:2px}
 .head .meta{color:#8a8a8a;font-size:13px;margin-top:6px}
-.note{background:#fff8e6;border:1px solid #f0e0b0;border-radius:8px;padding:10px 12px;font-size:13px;color:#7a5a00;margin:14px 0}
+.lead{background:#fff;border:1px solid #e6e3dc;border-radius:10px;padding:14px 16px;margin:14px 0}
+.lead .k{font-size:12px;color:#b04a2f;letter-spacing:1px}
+.lead h2{font-size:17px;margin:6px 0 6px;line-height:1.5}
+.lead h2 a{color:#1f2328;text-decoration:none}
+.lead p{margin:0;font-size:14px;color:#4a4a4a}
 .sec{font-size:13px;letter-spacing:1px;color:#fff;background:#1f2328;display:inline-block;padding:2px 10px;border-radius:4px;margin:20px 0 8px}
-.sec.m{background:#1d6b4f}
+.sec.m{background:#1d6b4f}.sec.d{background:#3b5487}
 .card{background:#fff;border:1px solid #e6e3dc;border-radius:10px;padding:12px 14px;margin-bottom:10px}
 .card h3{font-size:16px;margin:0 0 6px;line-height:1.5}
 .card h3 a{color:#0b57d0;text-decoration:none}
 .card .sum{font-size:14px;color:#444}
 .card .tag{font-size:12px;color:#999;margin-top:8px}
 .mcard{background:#f2f8f5;border:1px dashed #1d6b4f;border-radius:10px;padding:14px 16px;margin-bottom:10px}
-.mcard .badge{display:inline-block;background:#1d6b4f;color:#fff;font-size:11px;padding:1px 8px;border-radius:10px;letter-spacing:.5px}
+.mcard .badge{display:inline-block;background:#1d6b4f;color:#fff;font-size:11px;padding:1px 8px;border-radius:10px}
 .mcard h3{font-size:16px;margin:8px 0 10px;line-height:1.5;color:#14402f}
 .mcard ol{margin:0;padding-left:20px;font-size:14px;color:#2b3a34}
 .mcard ol li{margin-bottom:6px}
-.mcard .src{font-size:12px;color:#5b7a6d;margin-top:10px}
-.foot{margin-top:24px;padding-top:14px;border-top:1px dashed #d8d4cb;font-size:12px;color:#999}
-
+.mcard .src,.dcard .src{font-size:12px;color:#5b7a6d;margin-top:10px;line-height:1.6}
 .dcard{background:#f4f6fb;border:1px solid #d5dcef;border-radius:10px;padding:12px 14px;margin-bottom:10px;overflow-x:auto}
 .dcard table{width:100%;border-collapse:collapse;font-size:13.5px}
 .dcard th{text-align:left;color:#5a6b96;font-weight:600;padding:6px 4px;border-bottom:1px solid #c9d2e8;white-space:nowrap}
 .dcard td{padding:7px 4px;border-bottom:1px dashed #dfe4f2}
 .dcard tbody tr:last-child td{border-bottom:none}
-.dcard .src{font-size:12px;color:#7c87a8;margin-top:10px;line-height:1.6}
-.sec.d{background:#3b5487}
-</style></head><body><div class="wrap">
-<div class="head"><h1>总 统 报</h1><div class="meta">2026-12-01 · 星期二 · 版式预览 v3</div></div>
-<div class="note">版式预览：已新增 <b>方法卡片</b> 栏。所有条目均为示例，正式版每天替换为真实抓取内容。</div>
-
-<div class="sec">政策速递</div>
-<div class="card"><h3><a href="https://www.moe.gov.cn/">教育部官网 · 政策文件</a></h3>
-<div class="sum">示例条目：当天抓到的政策标题，点标题跳原文，下一句中文摘要说明它影响什么、谁受影响。</div>
-<div class="tag">来源：教育部 · 每日</div></div>
-
-<div class="sec">学术前沿</div>
-<div class="card"><h3><a href="https://www.nber.org/papers">NBER Working Papers · Education</a></h3>
-<div class="sum">示例条目：英文论文压成三句中文——研究了什么、用了什么数据和方法、结论是什么。</div>
-<div class="tag">来源：NBER · 每日</div></div>
-
-<div class="sec">国际瞭望</div>
-<div class="card"><h3><a href="https://www.oecd.org/en/topics/education.html">OECD · Education</a></h3>
-<div class="sum">示例条目：国际组织报告的要点提炼，可作中外比较的素材。</div>
-<div class="tag">来源：OECD · 每日</div></div>
-
-<div class="sec m">方法卡片 · 每周一</div>
-<div class="mcard">
-<span class="badge">第 01 期</span>
-<h3>从"想聊什么"到"能问什么"：访谈提纲的三层结构</h3>
-<ol>
-<li><b>破冰层（3–5 分钟）</b>：只问身份与经历，让对方先讲一个具体场景，比如"最近一次因为工作上的事加班，是哪次？"</li>
-<li><b>主干层</b>：把研究问题拆成 3–5 个母题，每个母题配 2 个开放式问题和 1 个固定追问——"能举个具体例子吗？当时你做了什么？为什么这么做？"</li>
-<li><b>收束层</b>：问"还有什么我没问到但你觉得重要的？"，再请对方推荐下一位受访者（滚雪球抽样）。</li>
-</ol>
-<div class="src">本周延伸阅读：<a href="https://nsuworks.nova.edu/tqr/">The Qualitative Report</a> · <a href="https://www.qualitative-research.net/index.php/fqs">FQS</a> ｜ 每周一自动更新，来源：TQR / FQS / 连享会</div>
-</div>
-
-
-<div class="sec d">数据看板 · 每月</div>
-<div class="dcard">
-<table>
-<thead><tr><th>指标</th><th>口径</th><th>最近值</th></tr></thead>
-<tbody>
-<tr><td>国家财政性教育经费占 GDP 比例</td><td>全国</td><td>4.0% 以上</td></tr>
-<tr><td>高等教育毛入学率</td><td>全国</td><td>60.2%</td></tr>
-<tr><td>九年义务教育巩固率</td><td>全国</td><td>95.7%</td></tr>
-<tr><td>学前教育三年毛入园率</td><td>全国</td><td>91.1%</td></tr>
-</tbody></table>
-<div class="src">数值取自最近一期教育部《全国教育事业发展统计公报》，仅作版式示意；正式版每月自动抓取并标注年份与来源链接。</div>
-</div>
-<div class="foot">总统报 · 个人专属信息获取系统<br>
-由 GitHub Pages 托管，手机与电脑打开同一地址即可阅读。<br>
-生成于 2026-12-01 · 版式 v3（方法卡片 + 数据看板）</div>
-</div></body></html>
+.dcard .src{color:#7c87a8}
+.foot{margin-top:24px;padding-top:14px;border-top:1px dashed #d8d4cb;font-size:12px;color:#999}
+</style></head><body><div class="wrap"><div class="head"><h1>总 统 报</h1><div class="meta">2026-12-01 · 星期二 · 共 13 条 · 生成于 2026-12-01 14:54</div></div><div class="lead"><div class="k">今日三件事</div><h2>1. <a href="http://www.moe.gov.cn/jyb_xxgk/moe_1777/moe_1778/202606/t20260629_1442045.html">国务院关于印发《教育发展“十五五”规划》的通知</a></h2><p>为加快建设教育强国，根据《中华人民共和国国民经济和社会发展第十五个五年规划纲要》和《教育强国建设规划纲要（2024—2035年）》，制定本规划。</p><h2>2. <a href="https://www.sciencedirect.com/science/article/pii/S0272775726000981?dgcid=rss_sd_all">询问老师做什么：在坦桑尼亚，学生报告比课堂观察更能预测学习情况</a></h2><p>载于《Economics of Education Review》（2027 年 2 月 刊）；作者：Jacobus Cilliers。该刊 RSS 未提供摘要，点标题看原文。</p><h2>3. <a href="https://www.gov.uk/government/news/education-secretary-sets-out-plans-to-give-new-life-and-prominence-to-creative-vocational-and-technical-subjects-as-part-of-tomorrows-curriculum-overh">教育部长制定了计划，作为明天课程改革的一部分，赋予创意、职业和技术科目新的生命和突出地位</a></h2><p>对“Progress 8”措施进行重大改革，以判断学校是否对高质量的创意、技术和职业科目给予平等地位。</p></div><div class="sec">政策速递</div><div class="card"><h3><a href="http://www.moe.gov.cn/jyb_xxgk/moe_1777/moe_1778/202606/t20260629_1442045.html">国务院关于印发《教育发展“十五五”规划》的通知</a></h3><div class="sum">为加快建设教育强国，根据《中华人民共和国国民经济和社会发展第十五个五年规划纲要》和《教育强国建设规划纲要（2024—2035年）》，制定本规划。</div><div class="tag">来源：教育部·政策文件</div></div><div class="card"><h3><a href="http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202611/t20261130_1460032.html">教育部印发《中小学生人工智能素养框架(2026年版)》</a></h3><div class="sum">为深入贯彻全国教育大会和全国基础教育工作会议精神，落实《教育强国建设规划纲要（2024—2035年）》《教育发展“十五五”规划》等部署要求，构建面向智能时代的人工智能素养培育体系，更好提升中小学生人工智能素养，近日，教育部办公厅印发《中小学…</div><div class="tag">来源：教育部</div></div><div class="card"><h3><a href="http://www.jyb.cn/rmtzgjyb/202612/t20261201_2111548563.html">培养适应智能时代发展的中小学生——解读《中小学生人工智能素养框架（2026年版）》</a></h3><div class="sum">近日，教育部办公厅印发《中小学生人工智能素养框架（2026年版）》。《素养框架》的出台有何背景、意义？按照《素养框架》要求，中小学应当培养学生具备哪些方面的人工智能素养？推动《素养框架》有效落地的过程中，各地各校应重点把握哪些问题？</div><div class="tag">来源：中国教育新闻网</div></div><div class="card"><h3><a href="http://www.jyb.cn/rmtzgjyb/202612/t20261201_2111548562.html">《中小学生人工智能素养框架（2026年版）》印发</a></h3><div class="sum">本报讯（记者 郑翅）为深入贯彻全国教育大会和全国基础教育工作会议精神，落实《教育强国建设规划纲要（2024—2035年）》《教育发展“十五五”规划》等部署要求，构建面向智能时代的人工智能素养培育体系，更好提升中小学生人工智能素养，近日，教育…</div><div class="tag">来源：中国教育新闻网</div></div><div class="card"><h3><a href="http://www.moe.gov.cn/jyb_xxgk/moe_1777/moe_1778/202608/t20260817_1447122.html">国务院关于《特殊教育发展提升“十五五”行动计划》的批复</a></h3><div class="sum">教育部、国家发展改革委、民政部、财政部、人力资源社会保障部、国家卫生健康委，中国残联：</div><div class="tag">来源：教育部·政策文件</div></div><div class="sec">学术前沿</div><div class="card"><h3><a href="https://www.sciencedirect.com/science/article/pii/S0272775726000981?dgcid=rss_sd_all">询问老师做什么：在坦桑尼亚，学生报告比课堂观察更能预测学习情况</a></h3><div class="sum">载于《Economics of Education Review》（2027 年 2 月 刊）；作者：Jacobus Cilliers。该刊 RSS 未提供摘要，点标题看原文。</div><div class="tag">来源：Economics of Education Review</div></div><div class="card"><h3><a href="https://www.sciencedirect.com/science/article/pii/S0272775726000968?dgcid=rss_sd_all">大流行时期高等教育入学率的变化</a></h3><div class="sum">载于《Economics of Education Review》（2026 年 12 月 刊）；作者：Michel Grosz, Rajeev Darolia, Jordan Matsudaira, Kevin Stange。该刊 RSS 未提供摘要，点标题看原文。</div><div class="tag">来源：Economics of Education Review</div></div><div class="card"><h3><a href="https://www.sciencedirect.com/science/article/pii/S0272775726000944?dgcid=rss_sd_all">出生在正确的时间：检查入学年龄对成年后心理健康的影响</a></h3><div class="sum">载于《Economics of Education Review》（2026 年 12 月 刊）；作者：Petri Böckerman, Mika Haapanen, Jani Kuhakoski, Tiina Kuuppelomäki, Juuso Villanen。该刊 RSS 未提供摘要，点标题看原文。</div><div class="tag">来源：Economics of Education Review</div></div><div class="sec">国际瞭望</div><div class="card"><h3><a href="https://www.gov.uk/government/news/education-secretary-sets-out-plans-to-give-new-life-and-prominence-to-creative-vocational-and-technical-subjects-as-part-of-tomorrows-curriculum-overh">教育部长制定了计划，作为明天课程改革的一部分，赋予创意、职业和技术科目新的生命和突出地位</a></h3><div class="sum">对“Progress 8”措施进行重大改革，以判断学校是否对高质量的创意、技术和职业科目给予平等地位。</div><div class="tag">来源：UK DfE</div></div><div class="card"><h3><a href="https://www.gov.uk/government/news/curriculum-overhaul-matched-by-testing-shake-up-to-help-every-child-succeed">课程改革与测试改革相匹配，以帮助每个孩子取得成功</a></h3><div class="sum">政府在整个中小学进行改革，确保考试与千载难逢的课程改革保持同步，帮助孩子们掌握基础知识，并为年轻人提供强有力的途径。</div><div class="tag">来源：UK DfE</div></div><div class="card"><h3><a href="https://www.insidehighered.com/opinion/columns/debatable-ideas/2026/11/30/time-place-and-manner-censorship-penn">宾夕法尼亚大学审查的时间、地点和方式</a></h3><div class="sum">它只是赋予了政府关闭几乎所有校园活动的权力，并希望它不会被滥用。宾夕法尼亚大学目前正在考虑一种新的语音代码，该代码具有令人难以置信的压抑性和糟糕的书写效果，并且可能使宾夕法尼亚大学有幸成为美国大学中最糟糕的语音代码之一。</div><div class="tag">来源：Inside Higher Ed</div></div><div class="sec">产业观察</div><div class="card"><h3><a href="https://www.eol.cn/shuju/tongji/jingfei/202603/t20260327_2724841.shtml">教育部2026年部门预算公布！</a></h3><div class="sum">3月26日，教育部官方网站公布2026年度部门预算。</div><div class="tag">来源：中国教育在线</div></div><div class="card"><h3><a href="https://www.jiemodui.com/N/139705.html">「GET2026教育科技年度盛典」获奖名单揭晓！GET2026观察</a></h3><div class="sum">GET2026年度奖项评选结果最终揭晓。</div><div class="tag">来源：芥末堆</div></div><div class="sec m">方法卡片 · 每周一</div><div class="mcard"><span class="badge">第 02 期</span><h3>一次好的追问长什么样：五个可直接背下来的句式</h3><ol><li>「能举一个具体的例子吗？」——把抽象判断拉回场景，是质性访谈的第一追问。</li><li>「当时你做了什么？对方怎么反应？」——拿到行动链，而不是评价。</li><li>「这件事对你后来有什么影响？」——从事件走向意义。</li><li>「你刚才说『没办法』，这个没办法具体指什么？」——回指受访者自己的词，不替他概括。</li><li>「如果换一个人来处理，你觉得他会怎么做？」——借他人视角降低防御。</li></ol><div class="src">本周延伸阅读：<a href="https://www.qualitative-research.net/index.php/fqs">FQS 质性社会研究论坛</a> ｜ 来源：FQS / 访谈法经典文献</div></div><div class="sec d">数据看板 · 每月</div><div class="dcard"><table><thead><tr><th>指标</th><th>口径</th><th>最近值</th></tr></thead><tbody><tr><td>国家财政性教育经费占 GDP 比例</td><td>全国</td><td>4.0% 以上（2012 年以来）</td></tr><tr><td>高等教育毛入学率</td><td>全国</td><td>60.2%（2023）</td></tr><tr><td>九年义务教育巩固率</td><td>全国</td><td>95.7%（2023）</td></tr><tr><td>学前教育三年毛入园率</td><td>全国</td><td>91.1%（2023）</td></tr><tr><td>高中阶段毛入学率</td><td>全国</td><td>91.8%（2023）</td></tr></tbody></table><div class="src">口径：教育部《全国教育事业发展统计公报》年度数据。括注为数据年份，每月核查一次，若与最新公报不符以教育部官网为准。</div></div><div class="foot">总统报 · 个人专属信息获取系统 · 2026-12-01<br>历史期次：<a href="daily/2026-12-01.html">2026-12-01</a> ｜ 手机与电脑打开同一地址即可阅读</div></div></body></html>
