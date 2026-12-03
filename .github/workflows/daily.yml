@@ -1,0 +1,56 @@
+name: 总统报 daily
+
+on:
+  schedule:
+    # 23:00 UTC = 北京时间 07:00（GitHub 的 cron 用 UTC）
+    - cron: "0 23 * * *"
+  workflow_dispatch: {}   # 支持手动触发（网页上点一下就能跑）
+
+permissions:
+  contents: write
+
+concurrency:
+  group: presidential-daily
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: 检出仓库
+        uses: actions/checkout@v4
+
+      - name: 安装 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: 安装依赖
+        run: pip install --quiet requests lxml python-docx
+
+      - name: 生成并推送
+        env:
+          PRESIDENTIAL_CLOUD: "1"
+          PUSHPLUS_TOKEN: ${{ secrets.PUSHPLUS_TOKEN }}
+          PAGES_URL: https://xiangdingdang88.github.io/presidential-daily/
+        run: python brief.py
+
+      - name: 提交生成的页面与存档
+        run: |
+          git config user.name "presidential-bot"
+          git config user.email "presidential-bot@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "没有变化，跳过提交"
+          else
+            git commit -m "daily: $(date -u +%F) 自动简报"
+            git push
+          fi
+
+      - name: 失败时把日志贴出来
+        if: failure()
+        run: |
+          echo "--- 最近日志 ---"
+          ls -la || true
+          cat logs/*.log 2>/dev/null || echo "无日志"
