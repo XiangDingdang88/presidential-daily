@@ -138,6 +138,9 @@ def parse_html_list(src):
             continue
         if not (8 <= len(title) <= 80):
             continue
+        # 排除正文段落被当成标题的情况（含句号或过长从句）
+        if title.count("。") >= 1 or title.endswith(("，", "、")):
+            continue
         if any(k in title for k in ("更多", "首页", "登录", "English", "网站地图", "ICP备", "公网安备")):
             continue
         key = re.sub(r"\W", "", title)
@@ -148,6 +151,10 @@ def parse_html_list(src):
     # 芥末堆标题里混了作者与时间，做一次清洗
     for it in out:
         it["title"] = re.sub(r"(\d{1,2}/\d{1,2}/20\d{2}.*)$", "", it["title"]).strip()
+        # 部分站点把标题重复了一遍（"标题 标题"），折叠
+        m = re.match(r"^(.{8,40}?)\s+\1$", it["title"])
+        if m:
+            it["title"] = m.group(1)
     return out
 
 
@@ -322,9 +329,16 @@ def dedupe(items):
             if len(ca) >= 8 and ca == cb:
                 dup = True
                 break
-            if _similar(k, ok) or (len(ca) >= 8 and len(cb) >= 8 and _similar(ca, cb, 0.6)):
+            if _similar(k, ok) or (len(ca) >= 8 and len(cb) >= 8 and _similar(ca, cb, 0.5)):
                 dup = True
                 break
+            # 子集判定：短标题的核心词几乎全被长标题包含 → 同一件事
+            if len(ca) >= 8 and len(cb) >= 8:
+                ga, gb = _grams(ca), _grams(cb)
+                small, big = (ga, gb) if len(ga) <= len(gb) else (gb, ga)
+                if small and len(small & big) / float(len(small)) >= 0.8:
+                    dup = True
+                    break
         if not dup:
             out.append(it)
             if u:
@@ -344,7 +358,8 @@ def score(it):
     title = it.get("title", "")
     doc_words = {"印发": 6, "发布": 4, "出台": 4, "意见": 4, "规划": 5,
                  "通知": 3, "办法": 3, "条例": 3, "方案": 3, "批复": 2}
-    event_words = {"会见": -5, "调研": -3, "出席": -3, "座谈": -2, "致辞": -3, "展演": -2}
+    event_words = {"会见": -5, "调研": -3, "出席": -3, "座谈": -2, "致辞": -3,
+                   "展演": -4, "运动会": -4, "冬运会": -4, "合唱": -4, "艺术节": -4, "颁奖": -3}
     for w, v in doc_words.items():
         if w in title:
             s += v
@@ -367,27 +382,43 @@ def score(it):
 
 
 # ---------------------------------------------------------------- 摘要
+_T_CACHE = {}
+
+
 def translate(text):
     if not text:
         return ""
+    key = text[:400]
+    if key in _T_CACHE:
+        return _T_CACHE[key]
     cfg = CFG.get("translate", {})
     if not cfg.get("enabled", True):
         return ""
-    try:
-        r = requests.get(
-            "https://translate.googleapis.com/translate_a/single",
-            params={"client": "gtx", "sl": "en", "tl": "zh-CN", "dt": "t", "q": text[:1200]},
-            headers=UA, timeout=15)
-        data = r.json()
-        return "".join(seg[0] for seg in data[0] if seg and seg[0]).strip()
-    except Exception:
-        pass
+    out = ""
+    for attempt in range(2):
+        try:
+            r = requests.get(
+                "https://translate.googleapis.com/translate_a/single",
+                params={"client": "gtx", "sl": "en", "tl": "zh-CN", "dt": "t", "q": text[:1200]},
+                headers=UA, timeout=20)
+            data = r.json()
+            out = "".join(seg[0] for seg in data[0] if seg and seg[0]).strip()
+            if re.search(r"[\u4e00-\u9fff]", out):
+                _T_CACHE[key] = out
+                return out
+        except Exception:
+            pass
+        time.sleep(1)
     try:
         r = requests.get("https://api.mymemory.translated.net/get",
-                         params={"q": text[:480], "langpair": "en|zh-CN"}, headers=UA, timeout=15)
-        return (r.json().get("responseData") or {}).get("translatedText", "").strip()
+                         params={"q": text[:480], "langpair": "en|zh-CN"}, headers=UA, timeout=20)
+        out = (r.json().get("responseData") or {}).get("translatedText", "").strip()
+        if re.search(r"[\u4e00-\u9fff]", out):
+            _T_CACHE[key] = out
+            return out
     except Exception:
-        return ""
+        pass
+    return ""
 
 
 def is_english(s):
