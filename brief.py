@@ -25,6 +25,7 @@ CFG_PATH = os.path.join(ROOT, "config.json")
 DAILY_DIR = os.path.join(ROOT, "daily")
 LOG_DIR = os.path.join(ROOT, "logs")
 CARDS_PATH = os.path.join(ROOT, "method_cards.json")
+SEEN_PATH = os.path.join(ROOT, "seen.json")
 IND_PATH = os.path.join(ROOT, "indicators.json")
 os.makedirs(DAILY_DIR, exist_ok=True)
 os.makedirs(LOG_DIR, exist_ok=True)
@@ -195,6 +196,15 @@ def fetch_source(src):
     if src.get("include"):
         pat = re.compile(src["include"])
         items = [i for i in items if pat.search(i["title"])] or items
+    # 主题闸门：综合政务源必须命中教育相关词，避免混进无关条例
+    gate = CFG.get("topic_gate") or {}
+    if src["name"] in (gate.get("sources") or []):
+        kws = gate.get("keywords") or []
+        before = len(items)
+        filtered = [i for i in items if any(k in i["title"] for k in kws)]
+        if len(filtered) != before:
+            log("  · %-24s 主题闸门滤掉 %d 条" % (src["name"], before - len(filtered)))
+        items = filtered
     items = items[: CFG["fetch"]["max_items_per_source"]]
     for it in items:
         it["source"] = src["name"]
@@ -213,6 +223,8 @@ def fetch_all():
             all_items.extend(fetch_source(s))
         except Exception as e:
             log("  · %-24s 失败  %s" % (s["name"], e))
+    for it in all_items:
+        it["pubdate"] = parse_item_date(it)
     log("共抓取 %d 条" % len(all_items))
     return all_items
 
@@ -222,9 +234,81 @@ def norm_title(t):
     return re.sub(r"[\s\W_]+", "", t or "").lower()
 
 
+def parse_item_date(it):
+    """从链接或 RSS 时间字段推断发布日期，拿不到返回 None。"""
+    u = it.get("url") or ""
+    pats = [r"t(\d{4})(\d{2})(\d{2})_",          # moe/jyb/eol: t20261130_xxx.html
+            r"/(\d{4})/(\d{4})/",                # people: /n1/2026/1201/
+            r"/(\d{4})-(\d{2})/(\d{2})/",        # gmw: /2026-12/01/
+            r"/(\d{4})(\d{2})/content_",         # gov.cn: /202612/content_
+            r"/(\d{4})(\d{2})/t\d"]              # /202611/t20261130
+    for p in pats:
+        m = re.search(p, u)
+        if m:
+            try:
+                g = m.groups()
+                if len(g) == 3:
+                    y, mo, d = int(g[0]), int(g[1]), int(g[2])
+                else:
+                    y, mo, d = int(g[0]), int(str(g[1])[:2]), int(str(g[1])[2:])
+                if 2000 < y <= TODAY.year + 1 and 1 <= mo <= 12 and 1 <= d <= 31:
+                    return datetime.date(y, mo, d)
+            except Exception:
+                pass
+            break
+    raw = (it.get("date") or "").strip()
+    if raw:
+        try:
+            from email.utils import parsedate_to_datetime
+            return parsedate_to_datetime(raw).date()
+        except Exception:
+            pass
+        m = re.search(r"(\d{4})-(\d{2})-(\d{2})", raw)
+        if m:
+            try:
+                return datetime.date(int(m.group(1)), int(m.group(2)), int(m.group(3)))
+            except Exception:
+                pass
+    return None
+
+
+def fingerprint(it):
+    return norm_title(it["title"])[:40]
+
+
+_BOILER = ["中共中央办公厅", "国务院办公厅", "中办", "国办", "国务院", "中共中央",
+           "印发", "发布", "出台", "关于", "通知", "联合", "等部门", "办公厅"]
+
+
+def _core(t):
+    s = norm_title(t)
+    for w in _BOILER:
+        s = s.replace(norm_title(w), "")
+    return s
+
+
+def _grams(t, n=3):
+    s = norm_title(t)
+    if len(s) <= n:
+        return {s}
+    return {s[i:i + n] for i in range(len(s) - n + 1)}
+
+
+def _similar(a, b, thr=0.55):
+    ga, gb = _grams(a), _grams(b)
+    if not ga or not gb:
+        return False
+    inter = len(ga & gb)
+    return inter / float(len(ga | gb)) >= thr
+
+
 def dedupe(items):
     out = []
+    seen_urls = set()
     for it in items:
+        u = re.sub(r"[?#].*$", "", (it.get("url") or "")).rstrip("/")
+        if u and u in seen_urls:
+            continue
         k = norm_title(it["title"])
         dup = False
         for o in out:
@@ -234,11 +318,17 @@ def dedupe(items):
             if k == ok or k in ok or ok in k:
                 dup = True
                 break
-            if len(k) > 10 and len(ok) > 10 and (k[:10] == ok[:10]):
+            ca, cb = _core(it["title"]), _core(o["title"])
+            if len(ca) >= 8 and ca == cb:
+                dup = True
+                break
+            if _similar(k, ok) or (len(ca) >= 8 and len(cb) >= 8 and _similar(ca, cb, 0.6)):
                 dup = True
                 break
         if not dup:
             out.append(it)
+            if u:
+                seen_urls.add(u)
     return out
 
 
@@ -250,6 +340,29 @@ def score(it):
             s += w
     if it.get("desc"):
         s += 1
+    # 文种加权：政策文件优先，领导活动往后排
+    title = it.get("title", "")
+    doc_words = {"印发": 6, "发布": 4, "出台": 4, "意见": 4, "规划": 5,
+                 "通知": 3, "办法": 3, "条例": 3, "方案": 3, "批复": 2}
+    event_words = {"会见": -5, "调研": -3, "出席": -3, "座谈": -2, "致辞": -3, "展演": -2}
+    for w, v in doc_words.items():
+        if w in title:
+            s += v
+    for w, v in event_words.items():
+        if w in title:
+            s += v
+    # 时效加分：越新越靠前
+    d = it.get("pubdate")
+    if d is not None:
+        age = (TODAY - d).days
+        if 0 <= age <= 1:
+            s += 6
+        elif age <= 2:
+            s += 4
+        elif age <= 4:
+            s += 2
+        elif age > 7:
+            s -= 4
     return s
 
 
@@ -620,6 +733,26 @@ def main():
     items = dedupe(items)
     log("去重后 %d 条" % len(items))
 
+    # —— 时效过滤 + 往期已推送去重（避免同一篇文件连续几天占头条）——
+    fresh_cfg = CFG.get("freshness") or {}
+    max_age = int(fresh_cfg.get("max_age_days", 7))
+    seen_days = int(fresh_cfg.get("seen_days", 10))
+    seen = load_json(SEEN_PATH, {}) or {}
+    kept, n_old, n_seen = [], 0, 0
+    for it in items:
+        d = it.get("pubdate")
+        if d is not None and (TODAY - d).days > max_age:
+            n_old += 1
+            continue
+        fp = fingerprint(it)
+        last = seen.get(fp)
+        if last and last < DATE_STR:
+            n_seen += 1
+            continue
+        kept.append(it)
+    items = kept
+    log("时效过滤掉 %d 条（>%d 天），往期已推送 %d 条，剩余 %d 条" % (n_old, max_age, n_seen, len(items)))
+
     for it in items:
         it["score"] = score(it)
     items.sort(key=lambda x: -x["score"])
@@ -646,6 +779,17 @@ def main():
     items = [i for s in CFG["sections"] for i in sections.get(s, [])]
     log("入选 %d 条（按栏目配额）" % len(items))
 
+    # 记录本期已推送，供明天去重
+    for it in items:
+        seen[fingerprint(it)] = DATE_STR
+    cutoff = (TODAY - datetime.timedelta(days=seen_days)).strftime("%Y-%m-%d")
+    seen = {k: v for k, v in seen.items() if v >= cutoff}
+    try:
+        with open(SEEN_PATH, "w", encoding="utf-8") as f:
+            json.dump(seen, f, ensure_ascii=False, indent=1)
+    except Exception as e:
+        log("写 seen.json 失败: %s" % e)
+
     # 摘要（只对入选条目抓正文，控制耗时）
     log("生成中文摘要…")
     for it in items:
@@ -656,17 +800,25 @@ def main():
             it["summary"] = "（摘要生成失败：%s）" % e
     log("摘要完成")
 
-    # 今日三件事：政策 1 条 + 学术 1 条 + 国际 1 条（不足则用高分补齐），避免全是同一类
+    # 今日三件事：政策 1 条 + 学术 1 条 + 国际 1 条，且优先选最近几天的新内容
+    leads_max_age = int(fresh_cfg.get("leads_max_age_days", 3))
+
+    def _fresh(it):
+        d = it.get("pubdate")
+        return d is None or (TODAY - d).days <= leads_max_age
+
     leads, used = [], set()
     for want in ("政策速递", "学术前沿", "国际瞭望", "智库观点", "产业观察"):
-        for it in sections.get(want, []):
-            if id(it) not in used:
-                leads.append(it)
-                used.add(id(it))
-                break
+        pool = sections.get(want, [])
+        pick = next((x for x in pool if _fresh(x) and id(x) not in used), None)
+        if pick is None:
+            pick = next((x for x in pool if id(x) not in used), None)
+        if pick is not None:
+            leads.append(pick)
+            used.add(id(pick))
         if len(leads) >= 3:
             break
-    for it in items:
+    for it in sorted(items, key=lambda x: 0 if _fresh(x) else 1):
         if len(leads) >= 3:
             break
         if id(it) not in used:
