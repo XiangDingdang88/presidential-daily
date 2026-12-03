@@ -1,0 +1,221 @@
+{
+  "version": "1.0",
+  "tokens": {
+    "pushplus": "",
+    "github": {
+      "user": "XiangDingdang88",
+      "repo": "presidential-daily",
+      "branch": "main",
+      "token": "",
+      "pages_url": "https://xiangdingdang88.github.io/presidential-daily/"
+    }
+  },
+  "fetch": {
+    "timeout": 25,
+    "retries": 2,
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36",
+    "max_items_per_source": 5,
+    "max_items_total": 18
+  },
+  "sources": [
+    {
+      "name": "教育部",
+      "section": "政策速递",
+      "type": "html_list",
+      "url": "http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/",
+      "base": "http://www.moe.gov.cn/",
+      "include": "t2026|/s[0-9]+/",
+      "enabled": true,
+      "priority": 10
+    },
+    {
+      "name": "中国政府网",
+      "section": "政策速递",
+      "type": "html_list",
+      "url": "https://www.gov.cn/zhengce/",
+      "base": "https://www.gov.cn/",
+      "include": "/zhengce/content/|/zhengce/zhengceku/",
+      "enabled": true,
+      "priority": 10
+    },
+    {
+      "name": "中国教育新闻网",
+      "section": "政策速递",
+      "type": "html_list",
+      "url": "http://www.jyb.cn/",
+      "base": "http://www.jyb.cn/",
+      "include": "t2026",
+      "enabled": true,
+      "priority": 9
+    },
+    {
+      "name": "芥末堆",
+      "section": "产业观察",
+      "type": "html_list",
+      "url": "https://www.jiemodui.com/",
+      "base": "https://www.jiemodui.com/",
+      "include": "/N/1[0-9]{5}\\.html",
+      "enabled": true,
+      "priority": 5
+    },
+    {
+      "name": "21世纪教育研究院",
+      "section": "智库观点",
+      "type": "html_list",
+      "url": "http://www.21cedu.org/",
+      "base": "http://www.21cedu.org/",
+      "include": "\\.html|/index\\.php",
+      "enabled": false,
+      "_note": "2026-12-01 实测 21cedu.org 无法连接，先关闭",
+      "priority": 6
+    },
+    {
+      "name": "UK DfE",
+      "section": "国际瞭望",
+      "type": "rss",
+      "url": "https://www.gov.uk/government/organisations/department-for-education.atom",
+      "enabled": true,
+      "priority": 8
+    },
+    {
+      "name": "Inside Higher Ed",
+      "section": "国际瞭望",
+      "type": "rss",
+      "url": "https://www.insidehighered.com/rss.xml",
+      "enabled": true,
+      "priority": 6
+    },
+    {
+      "name": "Economics of Education Review",
+      "section": "学术前沿",
+      "type": "rss",
+      "url": "https://rss.sciencedirect.com/publication/science/02727757",
+      "enabled": true,
+      "priority": 9
+    },
+    {
+      "name": "NBER 工作论文",
+      "section": "学术前沿",
+      "type": "rss",
+      "url": "https://back.nber.org/rss/new.xml",
+      "enabled": false,
+      "_note": "2026-12-01 实测超时，先关闭；网络恢复后改 true 即可",
+      "priority": 9
+    },
+    {
+      "name": "教育部·政策文件",
+      "section": "政策速递",
+      "type": "html_list",
+      "url": "http://www.moe.gov.cn/jyb_xxgk/moe_1777/moe_1778/",
+      "base": "http://www.moe.gov.cn/",
+      "include": "t2026",
+      "enabled": true,
+      "priority": 10
+    },
+    {
+      "name": "人民网·教育",
+      "section": "政策速递",
+      "type": "html_list",
+      "url": "http://edu.people.com.cn/",
+      "base": "http://edu.people.com.cn/",
+      "include": "/n1/202[5-7]",
+      "enabled": true,
+      "priority": 7
+    },
+    {
+      "name": "光明网·教育",
+      "section": "政策速递",
+      "type": "html_list",
+      "url": "https://edu.gmw.cn/",
+      "base": "https://edu.gmw.cn/",
+      "include": "content_|2026-1",
+      "enabled": true,
+      "priority": 7
+    },
+    {
+      "name": "中国教育在线",
+      "section": "产业观察",
+      "type": "html_list",
+      "url": "https://www.eol.cn/",
+      "base": "https://www.eol.cn/",
+      "include": "2026",
+      "enabled": true,
+      "priority": 5
+    }
+  ],
+  "keywords": {
+    "教育财政": 6,
+    "经费": 5,
+    "投入": 4,
+    "拨款": 5,
+    "预算": 4,
+    "转移支付": 5,
+    "资源配置": 4,
+    "教师工资": 5,
+    "薪酬": 4,
+    "绩效": 3,
+    "生均": 5,
+    "公平": 4,
+    "城乡": 3,
+    "县域": 4,
+    "乡村": 3,
+    "薄弱": 3,
+    "职业教育": 5,
+    "职普融通": 6,
+    "产教融合": 4,
+    "技能": 3,
+    "高等教育": 4,
+    "双一流": 3,
+    "毛入学率": 4,
+    "招生": 3,
+    "就业": 4,
+    "十五五": 5,
+    "规划": 4,
+    "条例": 3,
+    "立法": 3,
+    "法典": 3,
+    "双减": 4,
+    "评价改革": 4,
+    "人工智能": 4,
+    "数字化": 3,
+    "素养": 2,
+    "学生资助": 4,
+    "助学贷款": 4,
+    "民办": 3,
+    "国际比较": 3,
+    "PISA": 3,
+    "OECD": 3,
+    "reform": 2,
+    "funding": 4,
+    "finance": 3,
+    "inequality": 4,
+    "policy": 2,
+    "vocational": 4,
+    "teacher": 3,
+    "returns": 3,
+    "enrollment": 2
+  },
+  "sections": [
+    "政策速递",
+    "学术前沿",
+    "国际瞭望",
+    "智库观点",
+    "产业观察"
+  ],
+  "quota": {
+    "政策速递": 5,
+    "学术前沿": 3,
+    "国际瞭望": 3,
+    "智库观点": 2,
+    "产业观察": 2
+  },
+  "push": {
+    "enabled": true,
+    "max_items": 5
+  },
+  "translate": {
+    "enabled": true,
+    "provider": "google",
+    "fallback": "mymemory"
+  }
+}
