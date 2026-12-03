@@ -2,8 +2,8 @@ name: 总统报 daily
 
 on:
   schedule:
-    # 23:00 UTC = 北京时间 07:00（GitHub 的 cron 用 UTC）
-    - cron: "0 23 * * *"
+    # 00:00 UTC = 北京时间 08:00（GitHub 的 cron 用 UTC）
+    - cron: "0 0 * * *"
   workflow_dispatch: {}   # 支持手动触发（网页上点一下就能跑）
 
 permissions:
