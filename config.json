@@ -27,7 +27,13 @@
       "中国政府网",
       "人民网·教育",
       "光明网·教育",
-      "中国教育在线"
+      "中国教育在线",
+      "新华网·教育",
+      "央视网·教育",
+      "中新网·教育",
+      "半月谈",
+      "求是网",
+      "科学网"
     ],
     "keywords": [
       "教育",
@@ -44,7 +50,6 @@
       "考试",
       "培训",
       "人才",
-      "科研",
       "学前",
       "中小学",
       "双减",
@@ -69,7 +74,14 @@
       "就业",
       "求职",
       "招聘",
-      "教改"
+      "教改",
+      "博士",
+      "硕士",
+      "技工",
+      "产教",
+      "校企",
+      "教师队伍",
+      "校长"
     ]
   },
   "sources": [
@@ -196,6 +208,67 @@
       "include": "2026",
       "enabled": true,
       "priority": 5
+    },
+    {
+      "name": "新华网·教育",
+      "section": "政策速递",
+      "type": "html_list",
+      "url": "http://education.news.cn/",
+      "base": "http://education.news.cn/",
+      "include": "/20\\d{6}/[0-9a-f]+/c\\.html",
+      "enabled": true,
+      "priority": 8
+    },
+    {
+      "name": "央视网·教育",
+      "section": "政策速递",
+      "type": "html_list",
+      "url": "https://edu.cctv.com/",
+      "base": "https://edu.cctv.com/",
+      "include": "/20\\d{2}/\\d{2}/\\d{2}/ARTI",
+      "enabled": true,
+      "priority": 7
+    },
+    {
+      "name": "中新网·教育",
+      "section": "政策速递",
+      "type": "html_list",
+      "url": "https://www.chinanews.com.cn/edu/",
+      "base": "https://www.chinanews.com.cn/",
+      "include": "/edu/20\\d{2}/\\d{2}-\\d{2}/",
+      "enabled": true,
+      "priority": 7
+    },
+    {
+      "name": "半月谈",
+      "section": "政策速递",
+      "type": "html_list",
+      "url": "http://www.banyuetan.org/",
+      "base": "http://www.banyuetan.org/",
+      "include": "/detail/20\\d{6}/",
+      "enabled": true,
+      "priority": 8
+    },
+    {
+      "name": "求是网",
+      "section": "政策速递",
+      "type": "html_list",
+      "url": "http://www.qstheory.cn/",
+      "base": "http://www.qstheory.cn/",
+      "include": "/20\\d{6}/[0-9a-f]+/c\\.htm",
+      "enabled": true,
+      "priority": 7
+    },
+    {
+      "name": "科学网",
+      "section": "学术前沿",
+      "type": "html_list",
+      "url": "https://news.sciencenet.cn/",
+      "base": "https://news.sciencenet.cn/",
+      "include": "/htmlnews/20\\d{2}/\\d{1,2}/\\d+\\.shtm",
+      "enabled": false,
+      "priority": 6,
+      "_note": "科研新闻噪音大（近视研究、直播预告），先关闭"
     }
   ],
   "keywords": {
